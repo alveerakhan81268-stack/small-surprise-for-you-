@@ -1,0 +1,844 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For You 💌</title>
+
+<style>
+
+/* =========================
+   BASIC
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+
+    font-family: Georgia, serif;
+
+    background: linear-gradient(
+        135deg,
+        #eee2ff,
+        #faf1ff
+    );
+
+    color: #674d73;
+}
+
+.container {
+    text-align: center;
+    width: 100%;
+    padding: 20px;
+}
+
+
+/* =========================
+   TITLE
+========================= */
+
+.title {
+    font-size: 25px;
+
+    color: #795486;
+
+    margin-bottom: 45px;
+}
+
+.title small {
+    display: block;
+
+    margin-top: 8px;
+
+    font-size: 14px;
+
+    opacity: 0.65;
+}
+
+
+/* =========================
+   ENVELOPE
+========================= */
+
+.envelope {
+    position: relative;
+
+    width: 300px;
+    height: 200px;
+
+    margin: auto;
+
+    cursor: pointer;
+}
+
+
+/* =========================
+   ENVELOPE BOX
+========================= */
+
+.envelope-box {
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 15px 30px rgba(90, 60, 110, 0.18);
+}
+
+
+/* =========================
+   ENVELOPE BODY
+========================= */
+
+.envelope-body {
+    position: absolute;
+
+    inset: 0;
+
+    background: #d2addf;
+}
+
+
+/* =========================
+   LETTER
+========================= */
+
+.letter {
+    position: absolute;
+
+    width: 270px;
+    height: 175px;
+
+    left: 15px;
+    top: 15px;
+
+    background: #fffaff;
+
+    border-radius: 7px;
+
+    padding: 20px;
+
+    transform: translateY(170px);
+
+    transition:
+        transform 1s ease;
+
+    z-index: 2;
+}
+
+.letter-content {
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+.hello {
+    font-size: 19px;
+
+    font-weight: bold;
+
+    color: #9865a7;
+}
+
+.letter strong {
+    color: #9865a7;
+}
+
+.signature {
+    margin-top: 10px;
+
+    color: #876092;
+}
+
+
+/* =========================
+   FRONT OF ENVELOPE
+========================= */
+
+.front {
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: 115px;
+
+    background: #d2addf;
+
+    z-index: 4;
+}
+
+
+/* Decorative folds */
+
+.front-left {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 0;
+    height: 0;
+
+    border-top: 75px solid #c59bd5;
+    border-right: 150px solid transparent;
+}
+
+.front-right {
+    position: absolute;
+
+    right: 0;
+    top: 0;
+
+    width: 0;
+    height: 0;
+
+    border-top: 75px solid #c59bd5;
+    border-left: 150px solid transparent;
+}
+
+
+/* =========================
+   FLAP
+========================= */
+
+.flap {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 300px;
+    height: 110px;
+
+    background: #e1c2ec;
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 100%
+    );
+
+    transform-origin: top center;
+
+    transition:
+        transform 0.9s ease;
+
+    z-index: 6;
+}
+
+
+/* =========================
+   HEART SEAL
+========================= */
+
+.seal {
+    position: absolute;
+
+    left: 50%;
+    top: 55%;
+
+    transform:
+        translate(-50%, -50%);
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+
+    background: #b979c9;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+
+    font-size: 21px;
+
+    z-index: 10;
+
+    transition:
+        0.4s;
+}
+
+
+/* =========================
+   OPEN STATE
+========================= */
+
+.envelope.open .envelope-box {
+    overflow: visible;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .letter {
+    transform: translateY(-135px);
+
+    z-index: 7;
+}
+
+.envelope.open .seal {
+    opacity: 0;
+
+    transform:
+        translate(-50%, -50%)
+        scale(0.5);
+}
+
+
+/* =========================
+   ✨ SPARKLES
+========================= */
+
+.sparkle {
+    position: absolute;
+
+    pointer-events: none;
+
+    color: white;
+
+    font-size: 18px;
+
+    z-index: 20;
+
+    opacity: 0;
+
+    animation:
+        sparklePop 1s ease-out forwards;
+}
+
+@keyframes sparklePop {
+
+    0% {
+        transform:
+            scale(0.2)
+            translate(0, 0);
+
+        opacity: 0;
+    }
+
+    25% {
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            scale(1.3)
+            translate(var(--x), var(--y));
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================
+   HINT
+========================= */
+
+.hint {
+    margin-top: 35px;
+
+    font-size: 14px;
+
+    opacity: 0.65;
+
+    animation:
+        pulse 1.8s infinite;
+
+    transition:
+        opacity 0.5s ease;
+}
+
+@keyframes pulse {
+
+    50% {
+        opacity: 1;
+    }
+}
+
+
+/* =========================
+   FINAL MESSAGE
+========================= */
+
+.final {
+    margin-top: 30px;
+
+    font-size: 17px;
+
+    opacity: 0;
+
+    transform:
+        translateY(10px);
+
+    transition:
+        0.8s;
+}
+
+.final.show {
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+.final span {
+    display: block;
+
+    font-size: 28px;
+
+    margin-top: 8px;
+}
+
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+.heart {
+    position: fixed;
+
+    bottom: -30px;
+
+    pointer-events: none;
+
+    color: #c99bd9;
+
+    animation:
+        floatUp 6s linear forwards;
+}
+
+@keyframes floatUp {
+
+    0% {
+        transform:
+            translateY(0);
+
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.7;
+    }
+
+    100% {
+        transform:
+            translateY(-110vh);
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 500px) {
+
+    .envelope {
+        transform: scale(0.9);
+    }
+
+    .title {
+        font-size: 22px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- TITLE -->
+
+    <div class="title" id="title">
+
+        💌 Something tiny for you
+
+        <small>
+            click the little envelope...
+        </small>
+
+    </div>
+
+
+    <!-- =====================
+         ENVELOPE
+    ====================== -->
+
+    <div
+        class="envelope"
+        id="envelope"
+    >
+
+        <div class="envelope-box">
+
+
+            <!-- Envelope body -->
+
+            <div class="envelope-body"></div>
+
+
+            <!-- Hidden letter -->
+
+            <div class="letter">
+
+                <div class="letter-content">
+
+                    <div class="hello">
+                        HEY, PRINCESS… 🤍
+                    </div>
+
+                    <br>
+
+                    I made this tiny little thing
+                    just for you.
+
+                    <br><br>
+
+                    Not because I had to.
+                    Not because it's a special occasion.
+
+                    <br><br>
+
+                    Just because my heart wanted
+                    to remind you...
+
+                    <br><br>
+
+                    <strong>
+                        I’m really, really glad it’s you.
+                    </strong>
+
+                    <div class="signature">
+                        — your bbe ♡
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Front -->
+
+            <div class="front">
+
+                <div class="front-left"></div>
+
+                <div class="front-right"></div>
+
+            </div>
+
+
+            <!-- Flap -->
+
+            <div class="flap"></div>
+
+
+            <!-- Heart -->
+
+            <div class="seal">
+                ♥
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- HINT -->
+
+    <div
+        class="hint"
+        id="hint"
+    >
+        Tap the envelope 💗
+    </div>
+
+
+    <!-- FINAL MESSAGE -->
+
+    <div
+        class="final"
+        id="final"
+    >
+
+        Now smile for me, okay? 🥹
+
+        <span>
+            🤍
+        </span>
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+/* =========================
+   ELEMENTS
+========================= */
+
+const envelope =
+    document.getElementById("envelope");
+
+const hint =
+    document.getElementById("hint");
+
+const title =
+    document.getElementById("title");
+
+const finalMessage =
+    document.getElementById("final");
+
+
+/* =========================
+   ENVELOPE CLICK
+========================= */
+
+envelope.addEventListener(
+    "click",
+    function () {
+
+        /*
+           Prevent clicking again
+           after it has opened.
+        */
+
+        if (
+            envelope.classList.contains("open")
+        ) {
+            return;
+        }
+
+
+        /* Open envelope */
+
+        envelope.classList.add("open");
+
+
+        /* Hide hint */
+
+        hint.style.opacity = "0";
+
+
+        /* Change heading */
+
+        title.innerHTML = `
+            💌 Just for you...
+            <small>
+                because you deserve little reminders too.
+            </small>
+        `;
+
+
+        /* =====================
+           ✨ SPARKLE BURST
+        ====================== */
+
+        const sparklePositions = [
+
+            ["-90px", "-45px"],
+
+            ["90px", "-45px"],
+
+            ["-65px", "15px"],
+
+            ["65px", "15px"],
+
+            ["0px", "-65px"],
+
+            ["-35px", "-75px"],
+
+            ["35px", "-75px"]
+
+        ];
+
+
+        sparklePositions.forEach(
+            function (position, index) {
+
+                setTimeout(
+                    function () {
+
+                        const sparkle =
+                            document.createElement(
+                                "div"
+                            );
+
+
+                        sparkle.className =
+                            "sparkle";
+
+
+                        sparkle.textContent =
+                            "✦";
+
+
+                        sparkle.style.left =
+                            "50%";
+
+
+                        sparkle.style.top =
+                            "45%";
+
+
+                        sparkle.style.setProperty(
+                            "--x",
+                            position[0]
+                        );
+
+
+                        sparkle.style.setProperty(
+                            "--y",
+                            position[1]
+                        );
+
+
+                        envelope.appendChild(
+                            sparkle
+                        );
+
+
+                        setTimeout(
+                            function () {
+
+                                sparkle.remove();
+
+                            },
+                            1000
+                        );
+
+                    },
+                    index * 70
+                );
+
+            }
+        );
+
+
+        /* Show final message */
+
+        setTimeout(
+            function () {
+
+                finalMessage.classList.add(
+                    "show"
+                );
+
+            },
+            1000
+        );
+
+    }
+);
+
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+function createHeart() {
+
+    const heart =
+        document.createElement("div");
+
+
+    heart.className =
+        "heart";
+
+
+    const symbols = [
+        "♡",
+        "♥",
+        "🤍",
+        "💗"
+    ];
+
+
+    heart.textContent =
+        symbols[
+            Math.floor(
+                Math.random() *
+                symbols.length
+            )
+        ];
+
+
+    heart.style.left =
+        Math.random() * 100 + "vw";
+
+
+    heart.style.fontSize =
+        (
+            12 +
+            Math.random() * 14
+        ) + "px";
+
+
+    heart.style.animationDuration =
+        (
+            4 +
+            Math.random() * 4
+        ) + "s";
+
+
+    document.body.appendChild(
+        heart
+    );
+
+
+    setTimeout(
+        function () {
+
+            heart.remove();
+
+        },
+        8000
+    );
+
+}
+
+
+setInterval(
+    createHeart,
+    800
+);
+
+</script>
+
+
+</body>
+</html>
+```
